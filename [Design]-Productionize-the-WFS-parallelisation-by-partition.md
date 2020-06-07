@@ -9,6 +9,7 @@ This document describes the design for productionizing the parallel execution of
 
 #### Unique backup secor process:
 - Output file pattern used - `output_file_pattern: "{partition}-{currentTimestamp}.json"`
+- Adhoc analytics team is using unique backup data
 
 ### Enhancements required
 
@@ -21,8 +22,11 @@ This document describes the design for productionizing the parallel execution of
 - Output file pattern should include kafka partition. Its a config change - `output_file_pattern: "{kafkaPartition}/{partition}-{currentTimestamp}.json"`
 
 #### 3. Framework/WFS changes
-- New Executor job to trigger multiple WFS executions based on number partitions.
-- New script to take number partitions as parameter and trigger WFS executor job.
+- Azure Fetcher Framework changes to include partitions
+- New script to take number partitions as parameter and trigger multiple WFS job.
+
+#### 4. Handling data replay scenario
+- Kafka dispatcher changes to include key
 
 #### Transition steps
 - Deployement of secor jobs to be done one day before Data products deployment as WFS always runs for previous day's data.
